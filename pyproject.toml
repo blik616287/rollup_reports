@@ -1,0 +1,35 @@
+[tool.poetry]
+name = "rollup"
+version = "0.1.0"
+description = "Weekly Jira status report - tickets, assignees, comments, PR links, and labels"
+authors = ["Martin Forde"]
+readme = "README.md"
+license = "MIT"
+packages = [{include = "rollup", from = "src"}]
+
+[tool.poetry.dependencies]
+python = ">=3.10"
+
+[tool.poetry.group.test.dependencies]
+pytest = "^7.0"
+pytest-cov = "^4.0"
+
+[tool.poetry.scripts]
+rollup = "rollup.cli:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["src/rollup"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+]

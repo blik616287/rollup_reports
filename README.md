@@ -175,3 +175,7 @@ make check         # lint + test
 make build         # build pip package
 make clean         # remove build artifacts
 ```
+
+## License
+
+[MIT](LICENSE) © 2026 Martin Forde <mforde84@gmail.com>, [Blik Labs](https://bliklabs.com).
